@@ -137,12 +137,12 @@ def ask(user_message, history=[]):
 
     try:
         while iterations < max_iterations:
-            response = client.chat.completions.create(model="llama-3.3-70b-versatile", messages=messages, tools=AGENT_TOOLS, tool_choice="auto")
+            response = client.chat.completions.create(model="openai/gpt-oss-120b", messages=messages, tools=AGENT_TOOLS, tool_choice="auto")
             response_message = response.choices[0].message
             tool_calls = response_message.tool_calls
 
             if not tool_calls:
-                completion = client.chat.completions.create(model="llama-3.3-70b-versatile", messages=messages, stream=True)
+                completion = client.chat.completions.create(model="openai/gpt-oss-120b", messages=messages, stream=True)
                 for chunk in completion:
                     if chunk.choices[0].delta.content:
                         yield chunk.choices[0].delta.content
