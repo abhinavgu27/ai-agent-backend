@@ -195,7 +195,7 @@ async def chat_endpoint(payload: ChatPayload, current_user: str = Depends(get_cu
             yield f"data: {json.dumps({'token': '*(⚙️ Compiling dynamic code artifact...)*\\n\\n'})}\n\n"
             try:
                 sys_prompt = "You are an expert frontend developer. Return ONLY valid HTML code. No markdown tags."
-                completion = groq_client.chat.completions.create(model="llama-3.3-70b-versatile", messages=[{"role": "system", "content": sys_prompt}, {"role": "user", "content": payload.message}], temperature=0.2)
+                completion = groq_client.chat.completions.create(model="openai/gpt-oss-120b", messages=[{"role": "system", "content": sys_prompt}, {"role": "user", "content": payload.message}], temperature=0.2)
                 dynamic_html = completion.choices[0].message.content.strip()
                 
                 prefix1 = "```html"
